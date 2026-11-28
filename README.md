@@ -1029,3 +1029,7 @@ Objetivo: acompanhar a evolução financeira dos serviços prestados pela clíni
         'month',
         consulta.data_hora AT TIME ZONE 'America/Sao_Paulo'
     ) ASC;
+
+## Uso de inteligencia artificial
+
+Para a população do banco de dados foi utilizado o **ChatGPT**, usando de base toda a estrutura das tables para maior consistência na inserção, leitura, atualização ou exclusão dos dados.
