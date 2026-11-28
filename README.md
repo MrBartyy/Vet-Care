@@ -600,8 +600,8 @@ Inicialmente, foram inseridos os registros referentes ao tutor, telefone, animal
 
 ### READ
 
-    Em seguida, foram realizadas consultas utilizando JOIN para verificar os registros cadastrados
-    e os relacionamentos existentes entre as tabelas.
+Em seguida, foram realizadas consultas utilizando JOIN para verificar os registros cadastrados
+e os relacionamentos existentes entre as tabelas.
 
 
 
