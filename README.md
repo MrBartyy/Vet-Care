@@ -603,7 +603,8 @@ Inicialmente, foram inseridos os registros referentes ao tutor, telefone, animal
 
 ### READ
 
-    Em seguida, foram realizadas consultas utilizando JOIN para verificar os registros cadastrados e os relacionamentos existentes entre as tabelas.
+    Em seguida, foram realizadas consultas utilizando JOIN para verificar os registros cadastrados
+    e os relacionamentos existentes entre as tabelas.
 
 
 
@@ -809,7 +810,8 @@ As operações foram documentadas por meio de comandos SQL e capturas de tela do
 
 Este conjunto reúne dez consultas SQL criadas para resolver necessidades reais da VetCare, desde o controle cadastral e clínico até a gestão administrativa e financeira. Cada query combina SELECT, WHERE, ORDER BY e JOIN respeitando a estrutura física do banco de dados.
 
-Quais tutores possuem mais de um animal cadastrado na clínica?
+#### Tutores que possuem mais de um animal
+Pergunta: Quais tutores possuem mais de um animal cadastrado na clínica?
 Objetivo: identificar os tutores responsáveis por múltiplos animais, facilitando a organização dos atendimentos.
 
     SELECT
@@ -824,7 +826,8 @@ Objetivo: identificar os tutores responsáveis por múltiplos animais, facilitan
     HAVING COUNT(animal.id_animal) > 1
     ORDER BY total_animais DESC;
 
-Quais são as próximas consultas agendadas e quais veterinários serão responsáveis pelos atendimentos?
+#### Agenda de atendimentos veterinários
+Pergunta: Quais são as próximas consultas agendadas e quais veterinários serão responsáveis pelos atendimentos?
 Objetivo: auxiliar a recepção na organização da agenda de consultas.
 
     SELECT
@@ -845,6 +848,9 @@ Objetivo: auxiliar a recepção na organização da agenda de consultas.
         AND consulta.data_hora >= CURRENT_TIMESTAMP
     ORDER BY consulta.data_hora ASC;
 
+#### Histórico de atendimentos dos animais
+Pergunta: Quais atendimentos já foram realizados e quais diagnósticos foram registrados pelos veterinários?
+Objetivo: permitir o acompanhamento do histórico clínico dos pacientes.
 
     SELECT
         animal.id_animal,
@@ -861,6 +867,9 @@ Objetivo: auxiliar a recepção na organização da agenda de consultas.
     WHERE consulta.status = 'Realizada'
     ORDER BY consulta.data_hora DESC;
 
+#### Animais que possuem alergias
+Pergunta: Quais animais possuem alergias registradas em seus prontuários?
+Objetivo: auxiliar os veterinários na identificação de pacientes que necessitam de cuidados específicos, evitando possíveis complicações durante os atendimentos.
 
     SELECT
         animal.id_animal,
@@ -877,6 +886,9 @@ Objetivo: auxiliar a recepção na organização da agenda de consultas.
         AND prontuario.alergias <> ''
     ORDER BY animal.nome_animal ASC;
 
+#### Contato dos tutores de consultas canceladas
+Pergunta: Quais tutores precisam ser contatados para um possível reagendamento de consultas canceladas?
+Objetivo: facilitar o contato com os responsáveis pelos animais que tiveram seus atendimentos cancelados.
 
     SELECT
         consulta.id_consulta,
@@ -895,6 +907,9 @@ Objetivo: auxiliar a recepção na organização da agenda de consultas.
     WHERE consulta.status = 'Cancelada'
     ORDER BY consulta.data_hora DESC;
 
+#### Animais com sete anos ou mais
+Pergunta: Quais animais possuem sete anos ou mais e podem ser avaliados para acompanhamento preventivo?
+Objetivo: identificar pacientes com idade mais avançada e seus respectivos responsáveis.
 
     SELECT
         animal.id_animal,
@@ -914,6 +929,9 @@ Objetivo: auxiliar a recepção na organização da agenda de consultas.
         >= INTERVAL '7 years'
     ORDER BY idade_animal DESC;
 
+#### Quantidade de atendimentos por veterinário
+Pergunta: Quais veterinários realizaram mais atendimentos na clínica?
+Objetivo: acompanhar a distribuição dos atendimentos entre os profissionais, auxiliando no gerenciamento da equipe veterinária.
 
     SELECT
         veterinario.id_veterinario,
@@ -931,6 +949,9 @@ Objetivo: auxiliar a recepção na organização da agenda de consultas.
         veterinario.especialidade
     ORDER BY total_consultas DESC;
 
+#### Procedimentos mais realizados na clínica
+Pergunta: Quais procedimentos veterinários possuem maior demanda?
+Objetivo: identificar os serviços mais utilizados, auxiliando no planejamento de compras de materiais, medicamentos e equipamentos.
 
     SELECT
         procedimento.id_procedimento,
@@ -949,6 +970,9 @@ Objetivo: auxiliar a recepção na organização da agenda de consultas.
         procedimento.nome_procedimento
     ORDER BY total_realizado DESC;
 
+#### Valor total dos procedimentos por consulta
+Pergunta: Qual é o valor total dos procedimentos realizados em cada atendimento veterinário?
+Objetivo: auxiliar no controle financeiro da clínica e identificar os atendimentos com maior valor.
 
     SELECT
         consulta.id_consulta,
@@ -975,6 +999,9 @@ Objetivo: auxiliar a recepção na organização da agenda de consultas.
         consulta.data_hora
     ORDER BY valor_total DESC;
 
+#### Valor mensal dos procedimentos realizados
+Pergunta: Qual foi o valor total dos procedimentos realizados pela clínica em cada mês?
+Objetivo: acompanhar a evolução financeira dos serviços prestados pela clínica ao longo do tempo.
 
     SELECT
         TO_CHAR(
