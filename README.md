@@ -90,49 +90,49 @@ A conversão do que foi estabelecido no modelo conceitual ficará assim:
 
   
 
-**TUTOR** (**id_tutor (PK)**, nome_tutor, cpf, email_tutor, rua, numero, bairro, cidade, uf, cep)
+- **TUTOR** (**id_tutor (PK)**, nome_tutor, cpf, email_tutor, rua, numero, bairro, cidade, uf, cep)
 
   
 
   
 
-**TELEFONE_TUTOR** (**id_telefone (PK)**, **id_tutor (FK)**, numero_telefone)
+- **TELEFONE_TUTOR** (**id_telefone (PK)**, **id_tutor (FK)**, numero_telefone)
 
   
 
   
 
-**ANIMAL** (**id_animal (PK)**, **id_tutor (FK)**, nome_animal, especie_animal, raca_animal, sexo_animal, data_nascimento)
+- **ANIMAL** (**id_animal (PK)**, **id_tutor (FK)**, nome_animal, especie_animal, raca_animal, sexo_animal, data_nascimento)
 
   
 
   
 
-**PRONTUARIO** (**id_prontuario (PK)**, **id_animal (FK)**, data_abertura, alergias, observacoes)
+- **PRONTUARIO** (**id_prontuario (PK)**, **id_animal (FK)**, data_abertura, alergias, observacoes)
 
   
 
   
 
-**VETERINARIO** (**id_veterinario (PK)**, nome, crmv, especialidade)
+- **VETERINARIO** (**id_veterinario (PK)**, nome, crmv, especialidade)
 
   
 
   
 
-**CONSULTA** (**id_consulta (PK)**, **id_animal (FK)**, **id_veterinario (FK)**, data_hora, motivo, diagnostico, status)
+- **CONSULTA** (**id_consulta (PK)**, **id_animal (FK)**, **id_veterinario (FK)**, data_hora, motivo, diagnostico, status)
 
   
 
   
 
-**PROCEDIMENTO** (**id_procedimento (PK)**, nome, descricao, valor)
+- **PROCEDIMENTO** (**id_procedimento (PK)**, nome, descricao, valor)
 
   
 
   
 
-**CONSULTA_PROCEDIMENTO** (**id_consulta (FK), id_procedimento (FK)**, quantidade, valor_unitario)
+- **CONSULTA_PROCEDIMENTO** (**id_consulta (FK), id_procedimento (FK)**, quantidade, valor_unitario)
 
   
 
