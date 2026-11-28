@@ -615,68 +615,68 @@ e os relacionamentos existentes entre as tabelas.
 ![enter image description here](https://i.imgur.com/cEzylCr.png)
 
     SELECT
-    tutor.id_tutor,
-    tutor.nome_tutor,
-    tutor.cpf,
-    tutor.email_tutor,
-    telefone_tutor.numero_telefone
+        tutor.id_tutor,
+        tutor.nome_tutor,
+        tutor.cpf,
+        tutor.email_tutor,
+        telefone_tutor.numero_telefone
     FROM vetcare.tutor
     JOIN vetcare.telefone_tutor
-    ON tutor.id_tutor = telefone_tutor.id_tutor
+        ON tutor.id_tutor = telefone_tutor.id_tutor
     WHERE tutor.id_tutor = 501;
 
     
 ![enter image description here](https://i.imgur.com/AMXiYf9.png)
 
     SELECT
-    animal.nome_animal,
-    animal.especie_animal,
-    animal.raca_animal,
-    prontuario.data_abertura,
-    prontuario.alergias,
-    prontuario.observacoes
+        animal.nome_animal,
+        animal.especie_animal,
+        animal.raca_animal,
+        prontuario.data_abertura,
+        prontuario.alergias,
+        prontuario.observacoes
     FROM vetcare.animal
     JOIN vetcare.prontuario
-    ON animal.id_animal = prontuario.id_animal
+        ON animal.id_animal = prontuario.id_animal
     WHERE animal.id_animal = 10001;
 
     
 ![enter image description here](https://i.imgur.com/pCJWHgD.png)
 
     SELECT
-    consulta.id_consulta,
-    tutor.nome_tutor,
-    animal.nome_animal,
-    veterinario.nome_veterinario,
-    consulta.data_hora,
-    consulta.motivo,
-    consulta.status
+        consulta.id_consulta,
+        tutor.nome_tutor,
+        animal.nome_animal,
+        veterinario.nome_veterinario,
+        consulta.data_hora,
+        consulta.motivo,
+        consulta.status
     FROM vetcare.consulta
     JOIN vetcare.animal
-    ON consulta.id_animal = animal.id_animal
+        ON consulta.id_animal = animal.id_animal
     JOIN vetcare.tutor
-    ON animal.id_tutor = tutor.id_tutor
+        ON animal.id_tutor = tutor.id_tutor
     JOIN vetcare.veterinario
-    ON consulta.id_veterinario = veterinario.id_veterinario
+        ON consulta.id_veterinario = veterinario.id_veterinario
     WHERE consulta.id_consulta = 10001;
 
     
 ![enter image description here](https://i.imgur.com/npUwGos.png)
 
     SELECT
-    consulta.id_consulta,
-    procedimento.nome_procedimento,
-    consulta_procedimento.quantidade,
-    consulta_procedimento.valor_unitario,
-    consulta_procedimento.quantidade *
-    consulta_procedimento.valor_unitario AS valor_total
+        consulta.id_consulta,
+        procedimento.nome_procedimento,
+        consulta_procedimento.quantidade,
+        consulta_procedimento.valor_unitario,
+        consulta_procedimento.quantidade *
+        consulta_procedimento.valor_unitario AS valor_total
     FROM vetcare.consulta_procedimento
     JOIN vetcare.consulta
-    ON consulta_procedimento.id_consulta =
-    consulta.id_consulta
+        ON consulta_procedimento.id_consulta =
+        consulta.id_consulta
     JOIN vetcare.procedimento
-    ON consulta_procedimento.id_procedimento =
-    procedimento.id_procedimento
+        ON consulta_procedimento.id_procedimento =
+        procedimento.id_procedimento
     WHERE consulta.id_consulta = 10001;
 
   
@@ -741,8 +741,8 @@ As operações de atualização demonstraram a possibilidade de modificar inform
 
     UPDATE vetcare.consulta
     SET
-    status = 'Realizada',
-    diagnostico = 'Animal saudável, vacinação realizada com sucesso'
+        status = 'Realizada',
+        diagnostico = 'Animal saudável, vacinação realizada com sucesso'
     WHERE id_consulta = 10001
     RETURNING *;
 
