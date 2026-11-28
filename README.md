@@ -1,47 +1,22 @@
-
-  
-
-  
-
 ## VetCare - Sistema de Clínica Veterinária
 
-  
-
-  
 
 ### Cenário
 
   
-
-  
-
 A VetCare é uma clínica veterinária de pequeno porte especializada no atendimento de animais domésticos, oferecendo serviços de consultas, vacinação, exames laboratoriais e outros procedimentos veterinários, com o objetivo de promover a saúde e o bem-estar dos animais.
 
   
-
-  
-
 A clínica realiza o cadastro dos **tutores** e de seus respectivos **animais**, armazenando informações pessoais, dados de contato e características dos animais atendidos. Cada animal possui um prontuário individual, no qual são registradas informações clínicas, alergias e observações relevantes para o acompanhamento de sua saúde.
 
   
-
-  
-
 As **consultas** são realizadas por **veterinários** cadastrados na clínica, responsáveis por avaliar os animais, registrar diagnósticos e indicar os **procedimentos** necessários. Durante uma consulta, podem ser realizados diversos procedimentos, como aplicação de vacinas, exames laboratoriais e tratamentos específicos.
 
   
-
-  
-
 Atualmente, a clínica realiza o gerenciamento dessas informações utilizando planilhas eletrônicas e fichas de papel, dificultando a organização dos registros, a consulta ao histórico clínico dos animais e o controle dos atendimentos realizados.
 
   
-
-  
-
 Com o aumento da demanda por atendimentos, a VetCare identificou a necessidade de implementar um sistema informatizado de banco de dados capaz de centralizar as informações, garantir a integridade dos registros, facilitar o acesso aos dados e proporcionar maior eficiência no gerenciamento de suas atividades.
-
-  
 
   
 
@@ -51,51 +26,27 @@ Com o aumento da demanda por atendimentos, a VetCare identificou a necessidade d
 
 - Um tutor pode possuir vários animais.
 
-  
-
 - Cada animal pertence a apenas um tutor.
-
-  
 
 - Cada animal possui exatamente um prontuário.
 
-  
-
 - Cada prontuário pertence exclusivamente a um animal.
-
-  
 
 - Um animal pode realizar várias consultas.
 
-  
-
-- Cada consulta está associada a apenas um animal.
-
-  
+- Cada consulta está associada a apenas um animal.  
 
 - Um veterinário pode realizar várias consultas.
 
-  
-
 - Cada consulta é realizada por apenas um veterinário.
-
-  
 
 - Uma consulta pode incluir vários procedimentos.
 
-  
-
 - Um procedimento pode ser realizado em várias consultas.
-
-  
 
 - Um tutor pode possuir vários telefones.
 
-  
-
 - O CPF dos tutores e o CRMV dos veterinários não podem ser duplicados.
-
-  
 
 - A idade do animal deve ser calculada a partir da sua data de nascimento.
 
@@ -489,7 +440,7 @@ Inicialmente, foram inseridos os registros referentes ao tutor, telefone, animal
   
   
 
-CREATE
+### CREATE
 
 
 ![enter image description here](https://i.imgur.com/sawgWsI.png)
@@ -523,6 +474,7 @@ CREATE
 
   
 ![enter image description here](https://i.imgur.com/e3Le6ck.png)
+
     INSERT INTO vetcare.telefone_tutor (
     id_telefone,
     id_tutor,
@@ -649,7 +601,8 @@ CREATE
 
   
 
-READ
+### READ
+
     Em seguida, foram realizadas consultas utilizando JOIN para verificar os registros cadastrados e os relacionamentos existentes entre as tabelas.
 
 
