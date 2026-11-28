@@ -166,10 +166,7 @@ Criação das tables:
 
   
 
-## Códig SQL do Supabase para a criação total do Banco de Dados:
-
-  
-
+## Código SQL do Supabase para a criação total do Banco de Dados:
   
 
     CREATE SCHEMA vetcare;
